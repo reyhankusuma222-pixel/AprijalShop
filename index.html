@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprijal Shop - Jasa SA-MP</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="img/favcion.png" type="image/x-icon"></head>
+<body>
+
+<header>
+    <h1>Aprijal Shop</h1>
+    <nav>
+        <a href="#services">Jasa</a>
+        <a href="#contact">WA Pemesanan</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="intro">
+        <h2>Melayani Semua Kebutuhan SA-MP</h2>
+        <p>Perbaiki bug, tambah mapping, buat bot.js, dan custom script sesuai kebutuhan server kamu cepat, aman, dan terpercaya!</p>
+        <div class="cta">
+            <a class="btn wa" href="https://wa.me/6288809066771?text=Halo%20Aprijal,%20saya%20setuju%20dengan%20layanan%20Fix%20Bug%20Gamemode%%20Mohon%20prosesnya." target="_blank" rel="noopener">Pesan via WA</a>
+            <a href="#services" class="btn">Lihat Layanan</a>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <section id="services">
+        <h2 style="text-align:center; margin-bottom:20px;">Layanan Kami</h2>
+        <div class="services">
+
+            <div class="card" data-service="Fix Bug Gamemode" data-price="Rp20.000" data-desc="Perbaikan 2 bug gamemode SA-MP agar server berjalan stabil tanpa error.">
+                <h3>Fix Bug Gamemode</h3>
+                <p>Perbaikan bug gamemode SA-MP</p>
+                <div class="card-actions">
+                    <button class="btn" data-action="detail">Lihat Detail</button>
+                    <a class="btn wa auto-wa" href="#">Pesan via WA</a>
+                </div>
+            </div>
+
+            <div class="card" data-service="Tambah Mappingan" data-price="Rp10.000" data-desc="Tambahkan bangunan, interior, atau objek custom di server SA-MP kamu (bukan buat)">
+                <h3>Tambah Mappingan</h3>
+                <p>Tambahkan bangunan, interior, atau objek custom di server SA-MP kamu.</p>
+                <div class="card-actions">
+                    <button class="btn" data-action="detail">Lihat Detail</button>
+                    <a class="btn wa auto-wa" href="#">Pesan via WA</a>
+                </div>
+            </div>
+
+            <div class="card" data-service="Create Bot.js" data-price="Rp35.000" data-desc="Buat bot untuk server kamu sesuai kebutuhan.">
+                <h3>Create Bot.js</h3>
+                <p>Buat bot untuk server kamu sesuai kebutuhan server kamu.</p>
+                <div class="card-actions">
+                    <button class="btn" data-action="detail">Lihat Detail</button>
+                    <a class="btn wa auto-wa" href="#">Pesan via WA</a>
+                </div>
+            </div>
+
+            <div class="card" data-service="Jasa Lainnya" data-price="Negosiasi" data-desc="Semua jasa SA-MP lain seperti add vehicle, fix sistem, atau custom script.">
+                <h3>Jasa Lainnya</h3>
+                <p>Semua jasa SA-MP lain seperti add vehicle, fix sistem, atau custom script.</p>
+                <div class="card-actions">
+                    <button class="btn" data-action="detail">Lihat Detail</button>
+                    <a class="btn wa auto-wa" href="#">Pesan via WA</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="serviceModal" class="modal-backdrop hidden">
+        <div class="modal">
+            <h3 id="modalTitle">Judul</h3>
+            <p id="modalDesc">Deskripsi</p>
+            <p id="modalPrice"><strong>Harga:</strong> -</p>
+            <div class="modal-actions">
+                <button id="modalClose" class="btn">Tutup</button>
+                <a id="modalWA" class="btn wa" href="#" target="_blank" rel="noopener">Pesan via WA</a>
+            </div>
+        </div>
+    </div>
+
+    <section id="contact" style="margin-top:40px; text-align:center;">
+        <h2>Hubungi Kami</h2>
+        <p>Isi form singkat ini, kami akan bantu via WA dengan pesan yang sudah diisi.</p>
+
+        <form id="contactForm" class="contact-form" onsubmit="return false;">
+            <input type="text" id="name" placeholder="Nama" required />
+            <input type="text" id="server" placeholder="Nama Server / Gamemode (opsional)" />
+            <textarea id="message" rows="4" placeholder="Deskripsi singkat kebutuhan kamu..." required></textarea>
+            <select id="serviceSelect">
+                <option value="">Pilih layanan (opsional)</option>
+                <option>Fix Bug Gamemode</option>
+                <option>Tambah Mappingan</option>
+                <option>Create Bot.js</option>
+                <option>Jasa Lainnya</option>
+            </select>
+            <div>
+                <button id="sendWA" class="btn wa">Kirim via WA</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+<footer>
+    &copy; 2025 Aprijal Shop. All rights reserved.
+</footer>
+
+<script>
+    // === MODAL ===
+    const modalBackdrop = document.getElementById('serviceModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalWA = document.getElementById('modalWA');
+    const modalClose = document.getElementById('modalClose');
+
+    document.querySelectorAll('.card').forEach(card => {
+        const btn = card.querySelector('[data-action="detail"]');
+        const waBtn = card.querySelector('.auto-wa');
+        const service = card.dataset.service;
+        const desc = card.dataset.desc;
+        const price = card.dataset.price;
+
+        // Otomatis ubah link WA setiap kartu
+        const waMsg = encodeURIComponent(
+            `Halo Aprijal, saya mau pesan layanan *${service}* (Harga: ${price}).\n` +
+            `Deskripsi singkat: ${desc}\n` +
+            `Saya setuju dengan harga tersebut. Mohon diproses.`
+        );
+        waBtn.href = `https://wa.me/6288809066771?text=${waMsg}`;
+        waBtn.target = "_blank";
+        waBtn.rel = "noopener";
+
+        // Event untuk modal detail
+        if (btn) btn.addEventListener('click', () => {
+            modalTitle.textContent = service;
+            modalDesc.textContent = desc;
+            modalPrice.innerHTML = '<strong>Harga:</strong> ' + price;
+            modalWA.href = `https://wa.me/6288809066771?text=${waMsg}`;
+            modalBackdrop.classList.remove('hidden');
+        });
+    });
+
+    modalClose.addEventListener('click', () => modalBackdrop.classList.add('hidden'));
+    modalBackdrop.addEventListener('click', e => {
+        if (e.target === modalBackdrop) modalBackdrop.classList.add('hidden');
+    });
+
+    // === FORM KONTAK ===
+    document.getElementById('sendWA').addEventListener('click', () => {
+        const name = document.getElementById('name').value.trim();
+        const server = document.getElementById('server').value.trim();
+        const message = document.getElementById('message').value.trim();
+        const service = document.getElementById('serviceSelect').value;
+        if (!name || !message) {
+            alert('Mohon isi nama dan deskripsi kebutuhan.');
+            return;
+        }
+        let full = `Halo Aprijal, saya *${name}*.\n`;
+        if (server) full += `Server/Gamemode: ${server}\n`;
+        if (service) full += `Layanan: ${service}\n`;
+        full += `Deskripsi: ${message}\nSaya siap lanjut dengan harga yang disepakati.\nTerima kasih.`;
+        const waUrl = `https://wa.me/6288809066771?text=${encodeURIComponent(full)}`;
+        window.open(waUrl, '_blank');
+    });
+</script>
+
+</body>
+</html>
